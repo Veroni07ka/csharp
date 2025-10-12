@@ -1,0 +1,37 @@
+using System;
+using System.Text.RegularExpressions;
+
+public static class PhoneNumber
+{
+    public static string Clean(string input)
+    {
+        if (string.IsNullOrEmpty(input))
+            throw new ArgumentException("Input cannot be null or empty.");
+
+        // Видаляємо всі символи, залишаємо тільки цифри
+        string digits = Regex.Replace(input, @"\D", "");
+
+        // Перевірка довжини
+        if (digits.Length == 11 && digits.StartsWith("1"))
+        {
+            // Видаляємо код країни
+            digits = digits.Substring(1);
+        }
+        else if (digits.Length == 11 && !digits.StartsWith("1"))
+        {
+            throw new ArgumentException("Invalid country code.");
+        }
+        else if (digits.Length != 10)
+        {
+            throw new ArgumentException("Invalid number of digits.");
+        }
+
+        // Перевірка перших цифр (NXX NXX-XXXX, де N = 2-9)
+        if (digits[0] < '2' || digits[3] < '2')
+        {
+            throw new ArgumentException("Invalid area code or exchange code.");
+        }
+
+        return digits;
+    }
+}
