@@ -1,0 +1,19 @@
+using System;
+using System.Linq;
+
+public static class Pangram
+{
+    public static bool IsPangram(string sentence)
+    {
+        if (string.IsNullOrEmpty(sentence))
+        {
+            return false;
+        }
+
+        // Перетворюємо рядок на нижній регістр
+        string lowerSentence = sentence.ToLower();
+
+        // Перевіряємо, чи всі літери від 'a' до 'z' присутні
+        return "abcdefghijklmnopqrstuvwxyz".All(c => lowerSentence.Contains(c));
+    }
+}
