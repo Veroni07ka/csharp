@@ -1,0 +1,18 @@
+using System;
+using System.Collections.Generic;
+
+public static class EnumerableExtensions
+{
+    public static IEnumerable<TResult> Accumulate<TSource, TResult>(
+        this IEnumerable<TSource> source,
+        Func<TSource, TResult> operation)
+    {
+        if (source == null) throw new ArgumentNullException(nameof(source));
+        if (operation == null) throw new ArgumentNullException(nameof(operation));
+
+        foreach (TSource item in source)
+        {
+            yield return operation(item); // відкладене виконання
+        }
+    }
+}
