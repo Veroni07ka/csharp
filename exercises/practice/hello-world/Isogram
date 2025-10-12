@@ -1,0 +1,26 @@
+using System;
+using System.Collections.Generic;
+
+public static class Isogram
+{
+    public static bool IsIsogram(string input)
+    {
+        if (input == null)
+            throw new ArgumentNullException(nameof(input));
+
+        HashSet<char> seen = new HashSet<char>();
+
+        foreach (char c in input.ToLower())
+        {
+            if (c == ' ' || c == '-') 
+                continue; // ігноруємо пробіли та дефіси
+
+            if (seen.Contains(c))
+                return false; // повторення літери → не ізограма
+
+            seen.Add(c);
+        }
+
+        return true; // усі літери унікальні
+    }
+}
