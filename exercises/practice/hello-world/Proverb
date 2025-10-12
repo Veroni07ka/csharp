@@ -1,0 +1,22 @@
+using System;
+using System.Collections.Generic;
+
+public static class Proverb
+{
+    public static string[] Recite(string[] items)
+    {
+        if (items == null || items.Length == 0)
+            return Array.Empty<string>();
+
+        var lines = new List<string>();
+
+        for (int i = 0; i < items.Length - 1; i++)
+        {
+            lines.Add($"For want of a {items[i]} the {items[i + 1]} was lost.");
+        }
+
+        lines.Add($"And all for the want of a {items[0]}.");
+
+        return lines.ToArray();
+    }
+}
