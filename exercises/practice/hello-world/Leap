@@ -1,0 +1,16 @@
+public static class Leap
+{
+    public static bool IsLeapYear(int year)
+    {
+        // Рік високосний, якщо ділиться на 4
+        // але не ділиться на 100, окрім випадку, коли ділиться на 400
+        if (year % 4 != 0)
+            return false;
+        else if (year % 100 != 0)
+            return true;
+        else if (year % 400 == 0)
+            return true;
+        else
+            return false;
+    }
+}
