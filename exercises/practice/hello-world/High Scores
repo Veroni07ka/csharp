@@ -1,0 +1,46 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+public class HighScores
+{
+    private readonly List<int> scores;
+
+    public HighScores(List<int> scores)
+    {
+        this.scores = new List<int>(scores);
+    }
+
+    // Метод Scores() для тестів Exercism
+    public List<int> Scores()
+    {
+        return new List<int>(scores);
+    }
+
+    // Повертає останній доданий рахунок
+    public int Latest()
+    {
+        if (scores.Count == 0)
+            return 0;
+
+        return scores.Last();
+    }
+
+    // Повертає найвищий рахунок
+    public int PersonalBest()
+    {
+        if (scores.Count == 0)
+            return 0;
+
+        return scores.Max();
+    }
+
+    // Повертає три найвищі рахунки у спадному порядку
+    public IEnumerable<int> PersonalTopThree()
+    {
+        return scores
+            .OrderByDescending(s => s)
+            .Take(3)
+            .ToList();
+    }
+}
