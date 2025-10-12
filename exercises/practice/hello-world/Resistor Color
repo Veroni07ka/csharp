@@ -1,0 +1,40 @@
+using System;
+
+public static class ResistorColor
+{
+    private static readonly string[] colors =
+    {
+        "black",  // 0
+        "brown",  // 1
+        "red",    // 2
+        "orange", // 3
+        "yellow", // 4
+        "green",  // 5
+        "blue",   // 6
+        "violet", // 7
+        "grey",   // 8
+        "white"   // 9
+    };
+
+    // Returns the numeric value (0–9) of a given color.
+    public static int ColorCode(string color)
+    {
+        if (color == null)
+            throw new ArgumentNullException(nameof(color));
+
+        string normalized = color.Trim().ToLowerInvariant();
+        for (int i = 0; i < colors.Length; i++)
+        {
+            if (colors[i] == normalized)
+                return i;
+        }
+
+        throw new ArgumentException($"Unknown color: {color}");
+    }
+
+    // Returns all color names in order.
+    public static string[] Colors()
+    {
+        return (string[])colors.Clone();
+    }
+}
