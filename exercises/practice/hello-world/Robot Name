@@ -1,0 +1,51 @@
+using System;
+using System.Collections.Generic;
+
+public class Robot
+{
+    private static readonly Random random = new Random();
+    private static readonly HashSet<string> usedNames = new HashSet<string>();
+
+    private string name;
+
+    // Властивість Name повертає поточну назву або генерує нову, якщо її ще немає
+    public string Name
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                name = GenerateUniqueName();
+            }
+            return name;
+        }
+    }
+
+    // Скидає робота до заводських налаштувань
+    public void Reset()
+    {
+        name = GenerateUniqueName();
+    }
+
+    // Генерує унікальне ім'я
+    private string GenerateUniqueName()
+    {
+        string newName;
+        do
+        {
+            newName = RandomName();
+        } while (usedNames.Contains(newName));
+
+        usedNames.Add(newName);
+        return newName;
+    }
+
+    // Генерує випадкове ім'я у форматі LLDDD
+    private string RandomName()
+    {
+        char letter1 = (char)random.Next('A', 'Z' + 1);
+        char letter2 = (char)random.Next('A', 'Z' + 1);
+        int number = random.Next(0, 1000); // від 0 до 999
+        return $"{letter1}{letter2}{number:D3}"; // :D3 - щоб три цифри були з ведучими нулями
+    }
+}
