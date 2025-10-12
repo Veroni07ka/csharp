@@ -1,0 +1,15 @@
+using System;
+
+public static class TwoFer
+{
+    public static string Speak(string name = null)
+    {
+        // Якщо ім'я не передане або null, використовуємо "you"
+        if (string.IsNullOrEmpty(name))
+        {
+            name = "you";
+        }
+
+        return $"One for {name}, one for me.";
+    }
+}
