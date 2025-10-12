@@ -1,0 +1,21 @@
+using System;
+using System.Numerics;
+
+public static class Grains
+{
+    // Повертає кількість зерен на вказаній клітинці
+    public static BigInteger Square(int square)
+    {
+        if (square < 1 || square > 64)
+            throw new ArgumentOutOfRangeException(nameof(square), "Square must be between 1 and 64");
+
+        return BigInteger.Pow(2, square - 1);
+    }
+
+    // Повертає загальну кількість зерен на всій дошці
+    public static BigInteger Total()
+    {
+        // Сума геометричної прогресії: 2^0 + 2^1 + ... + 2^63 = 2^64 - 1
+        return BigInteger.Pow(2, 64) - 1;
+    }
+}
