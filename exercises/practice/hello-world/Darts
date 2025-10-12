@@ -1,0 +1,27 @@
+using System;
+
+public static class Darts
+{
+    public static int Score(double x, double y)
+    {
+        // Обчислюємо квадрат відстані від центру
+        double distanceSquared = x * x + y * y;
+
+        if (distanceSquared <= 1.0 * 1.0)
+        {
+            return 10; // внутрішнє коло
+        }
+        else if (distanceSquared <= 5.0 * 5.0)
+        {
+            return 5;  // середнє коло
+        }
+        else if (distanceSquared <= 10.0 * 10.0)
+        {
+            return 1;  // зовнішнє коло
+        }
+        else
+        {
+            return 0;  // промах
+        }
+    }
+}
