@@ -1,0 +1,30 @@
+public static class RnaTranscription
+{
+    public static string ToRna(string dna)
+    {
+        var rna = new System.Text.StringBuilder();
+
+        foreach (char nucleotide in dna)
+        {
+            switch (nucleotide)
+            {
+                case 'G':
+                    rna.Append('C');
+                    break;
+                case 'C':
+                    rna.Append('G');
+                    break;
+                case 'T':
+                    rna.Append('A');
+                    break;
+                case 'A':
+                    rna.Append('U');
+                    break;
+                default:
+                    throw new System.ArgumentException($"Invalid nucleotide: {nucleotide}");
+            }
+        }
+
+        return rna.ToString();
+    }
+}
